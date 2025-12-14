@@ -1,0 +1,20 @@
+﻿services:
+  db:
+    image: postgres:15
+    container_name: CoracoesPeludos_db
+    environment:
+      POSTGRES_USER: coracoesUser
+      POSTGRES_PASSWORD: user2202
+      POSTGRES_DB: coracoes_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend-net
+
+volumes:
+  pgdata:
+
+networks:
+  backend-net:

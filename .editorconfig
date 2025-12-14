@@ -1,0 +1,97 @@
+# https://aka.ms/editorconfigdocs
+# top-most EditorConfig file
+root = true
+
+# Padrão geral para todos os arquivos
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+#================================#
+#         REGRAS PARA C#         #
+#================================#
+[*.cs]
+# Estilo de indentação
+indent_size = 4
+max_line_length = 120
+
+# Regras de organização de 'usings'
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = true
+
+# Convenções de Nomenclatura
+# Exemplo: campos privados devem começar com _ (ex: _myField)
+dotnet_naming_rule.private_fields_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_with_underscore.style = underscore_prefix
+dotnet_naming_rule.private_fields_with_underscore.severity = suggestion
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_style.underscore_prefix.required_prefix = _
+dotnet_naming_style.underscore_prefix.capitalization = camelCase
+
+#--------------------------------
+# Estilo de Código (Code Style)
+#--------------------------------
+
+# Usar 'var' quando o tipo for óbvio
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+
+# Exigir chaves {} para todas as estruturas de controle (if, for, etc.)
+csharp_prefer_braces = true:error
+
+# Preferir namespaces no escopo do arquivo (recurso do C# 10 / .NET 6+)
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Preferir a instrução 'using' simplificada (sem chaves)
+csharp_prefer_simple_using_statement = true:suggestion
+
+# Preferir 'new()' quando o tipo for conhecido (target-typed new)
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+# Preferir operadores de coalescência nula (??) e propagação nula (?.)
+csharp_style_coalesce_expression = true:suggestion
+csharp_style_null_propagation = true:suggestion
+
+csharp_new_line_before_open_brace = all
+
+csharp_prefer_attributes_on_same_line = false:error
+csharp_prefer_attributes_on_separate_lines = true:error
+place_attribute_on_same_line = false
+
+resharper_csharp_place_type_attribute_on_same_line = never
+resharper_csharp_place_method_attribute_on_same_line = never
+resharper_csharp_place_accessorholder_attribute_on_same_line = never
+resharper_csharp_place_field_attribute_on_same_line = never
+csharp_place_type_attribute_on_same_line = never
+csharp_place_method_attribute_on_same_line = never
+csharp_place_accessorholder_attribute_on_same_line = never
+csharp_place_field_attribute_on_same_line = never
+
+
+#--------------------------------
+# Qualidade do Código (Code Quality)
+#--------------------------------
+
+# Exigir modificadores de acesso (public, private, etc.) explicitamente
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
+
+#================================#
+#     OUTROS TIPOS DE ARQUIVO    #
+#================================#
+[*.{json,jsonc}]
+indent_style = space
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
